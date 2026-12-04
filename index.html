@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Forja · Tu entrenador personal</title>
+<meta name="description" content="Tu entrenador personal: calcula tu nivel de gym y te monta una rutina a medida.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='3' y='8' width='5' height='16' rx='1.5' fill='%23d7261e'/%3E%3Crect x='24' y='8' width='5' height='16' rx='1.5' fill='%23d7261e'/%3E%3Crect x='8' y='14' width='16' height='4' fill='%23111'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="band"><div class="wrap">
+  <div class="top">
+    <div><h1 id="title">Tu entrenador personal</h1><p id="lead">Cuéntame cómo estás y qué quieres conseguir. Te digo tu nivel y te preparo la rutina.</p></div>
+    <div class="plates" aria-hidden="true"><i style="background:var(--red)"></i><i style="background:var(--blue)"></i><i style="background:var(--yel)"></i><i style="background:var(--grn)"></i></div>
+  </div>
+
+  <section id="vForm" class="grid2">
+    <form id="f" class="panel" novalidate>
+      <fieldset><legend>Sobre ti</legend>
+        <div class="row">
+          <label class="f">Nombre<input type="text" id="nombre" placeholder="Opcional"></label>
+          <label class="f">Sexo<select id="sexo"><option value="h">Hombre</option><option value="m">Mujer</option></select></label>
+          <label class="f">Edad<input type="number" id="edad" min="14" max="90" value="28"></label>
+          <label class="f">Peso (kg)<input type="number" id="peso" min="35" max="250" step="0.5" value="75"></label>
+          <label class="f">Altura (cm)<input type="number" id="altura" min="130" max="225" value="175"></label>
+        </div>
+      </fieldset>
+      <fieldset><legend>Tu experiencia</legend>
+        <div class="row">
+          <label class="f">Tiempo entrenando seguido<select id="meses"><option value="0">Nunca o casi nunca</option><option value="3">Menos de 6 meses</option><option value="12">6 meses a 2 años</option><option value="36">Más de 2 años</option></select></label>
+          <label class="f">Dominadas seguidas<select id="dom"><option value="0">Ninguna</option><option value="4">1 a 7</option><option value="10">8 o más</option></select></label>
+          <label class="f">Sentadilla máx. (kg, 1 rep)<input type="number" id="sq1" min="0" max="400" placeholder="Si no lo sabes, déjalo"></label>
+        </div>
+      </fieldset>
+      <fieldset><legend>Qué quieres conseguir</legend>
+        <div class="chips" id="obj">
+          <label><input type="radio" name="obj" value="musculo" checked><span>Ganar músculo</span></label>
+          <label><input type="radio" name="obj" value="grasa"><span>Perder grasa</span></label>
+          <label><input type="radio" name="obj" value="fuerza"><span>Ganar fuerza</span></label>
+          <label><input type="radio" name="obj" value="salud"><span>Estar en forma y sano</span></label>
+          <label><input type="radio" name="obj" value="resistencia"><span>Resistencia</span></label>
+        </div>
+        <p class="hint" style="margin:14px 0 8px">Zonas que quieres priorizar</p>
+        <div class="chips" id="zonas">
+          <label><input type="checkbox" value="pecho"><span>Pecho</span></label>
+          <label><input type="checkbox" value="espalda"><span>Espalda</span></label>
+          <label><input type="checkbox" value="hombros"><span>Hombros</span></label>
+          <label><input type="checkbox" value="brazos"><span>Brazos</span></label>
+          <label><input type="checkbox" value="piernas"><span>Piernas</span></label>
+          <label><input type="checkbox" value="gluteos"><span>Glúteos</span></label>
+          <label><input type="checkbox" value="abdomen"><span>Abdomen</span></label>
+        </div>
+      </fieldset>
+      <fieldset><legend>Tu semana</legend>
+        <div class="row">
+          <label class="f">Días por semana<select id="dias"><option>2</option><option selected>3</option><option>4</option><option>5</option><option>6</option></select></label>
+          <label class="f">Minutos por sesión<select id="min"><option>45</option><option selected>60</option><option>75</option><option>90</option></select></label>
+          <label class="f">Dónde entrenas<select id="equipo"><option value="g">Gimnasio completo</option><option value="m">Casa con mancuernas</option><option value="c">Solo peso corporal</option></select></label>
+        </div>
+        <p class="hint" style="margin:14px 0 8px">Molestias o lesiones (adapto los ejercicios)</p>
+        <div class="chips red" id="les">
+          <label><input type="checkbox" value="hombro"><span>Hombro</span></label>
+          <label><input type="checkbox" value="rodilla"><span>Rodilla</span></label>
+          <label><input type="checkbox" value="lumbar"><span>Zona lumbar</span></label>
+          <label><input type="checkbox" value="muneca"><span>Muñeca o codo</span></label>
+        </div>
+      </fieldset>
+      <button class="btn big" type="submit">Crear mi rutina</button>
+      <p id="ferr" class="err" hidden></p>
+    </form>
+    <aside class="card" aria-live="polite">
+      <div class="sub" id="cName">Tu ficha</div>
+      <div class="sub" style="margin-top:14px">Tu nivel de gym</div>
+      <div class="lvl" id="cLvl">Principiante</div>
+      <ul class="why" id="cWhy"></ul>
+      <div class="kv">
+        <div><b id="cImc">24,5</b><small>IMC</small></div>
+        <div><b id="cKcal">2.600</b><small>kcal/día aprox.</small></div>
+        <div><b id="cProt">150 g</b><small>proteína/día</small></div>
+      </div>
+      <div class="gauge"><i id="cG"></i></div>
+      <div class="gl"><span>16</span><span>18,5</span><span>25</span><span>30</span><span>35+</span></div>
+      <div class="sub" style="margin-top:18px">Plan que te tocaría</div>
+      <div class="split" id="cSplit"></div>
+    </aside>
+  </section>
+
+  <section id="vPlan" hidden>
+    <div class="week" id="week"></div>
+    <div class="stats" id="stats"></div>
+    <div class="days" id="days"></div>
+    <div class="lower">
+      <div class="panel">
+        <h2>Volumen semanal por músculo</h2>
+        <p class="hint" style="margin:4px 0 0">Series efectivas a la semana. La franja verde es el rango recomendado para tu nivel y objetivo; en rojo tus zonas prioritarias.</p>
+        <div class="vol" id="vol"></div>
+        <h2 style="margin-top:24px">Cómo progresar</h2>
+        <ul class="notes" id="notes"></ul>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px">
+          <button class="ghost" id="edit" type="button">Cambiar mis datos</button>
+          <button class="ghost" id="resetWeek" type="button">Empezar semana nueva</button>
+          <button class="ghost" id="print" type="button">Imprimir rutina</button>
+        </div>
+      </div>
+      <div class="panel">
+        <h2>Registro de pesos</h2>
+        <p class="hint" style="margin:4px 0 0">Apunta tu mejor serie de cada ejercicio y mira cómo progresas.</p>
+        <form id="lForm" class="lform" novalidate>
+          <label class="f" style="grid-column:1/-1">Ejercicio<select id="lEx"></select></label>
+          <label class="f">Peso (kg)<input type="text" inputmode="decimal" id="lKg" placeholder="60"></label>
+          <label class="f">Repeticiones<input type="number" id="lReps" min="1" max="99" placeholder="8"></label>
+          <button class="btn" type="submit">Guardar</button>
+        </form>
+        <p id="lErr" class="err" hidden>Escribe un peso y unas repeticiones válidas.</p>
+        <p id="lBest" style="font-weight:700;margin:14px 0 6px"></p>
+        <div id="lHist"></div>
+      </div>
+    </div>
+  </section>
+  <p class="foot">Orientativo. Tus datos se guardan solo en este navegador. Si tienes una lesión o una condición médica, consulta con un profesional antes de empezar.</p>
+</div></div>
+
+
+<script src="app.js"></script>
+</body>
+</html>
